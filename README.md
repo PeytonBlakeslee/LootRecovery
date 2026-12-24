@@ -1,6 +1,10 @@
 ![Loot Recovery](assets/banner.svg)
 
+[![Latest release](https://img.shields.io/github/v/release/PeytonBlakeslee/LootRecovery?label=release)](https://github.com/PeytonBlakeslee/LootRecovery/releases/latest) ![Games: Borderlands 2 and The Pre-Sequel](https://img.shields.io/badge/games-BL2%20%7C%20TPS-orange) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Press one key and the loot scattered around the map comes to you, in Borderlands 2 and Borderlands: The Pre-Sequel.
+
+**[Download](https://github.com/PeytonBlakeslee/LootRecovery/releases/latest)** · [Installation](#installation) · [User guide](mod/LootRecovery/README.md) · [Report a problem](https://github.com/PeytonBlakeslee/LootRecovery/issues)
 
 ## Features
 
@@ -22,7 +26,15 @@ You need the [Willow2 Mod Manager](https://bl-sdk.github.io/willow2-mod-db/) for
 
 GitHub's own "Source code" downloads can't be installed.
 
-## Settings and help
+## Main settings
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Gather All Loot | Enter | The key. |
+| Gear, customizations and resources | On | Which kinds of loot to bring. |
+| Minimum Gear Rarity | Any | Leaves gear below this rarity where it is. |
+| Teleport Container Gear | Off | Also takes gear still sitting in opened containers. |
+| Teleport My Dropped Gear | On | Turn off to leave gear you threw away. |
 
 The [user guide](mod/LootRecovery/README.md) explains every setting and what to do when something goes wrong.
 
