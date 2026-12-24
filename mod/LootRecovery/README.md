@@ -1,31 +1,58 @@
-# Loot Recovery 1.0.0
+# Loot Recovery 2.6.0
 
-Moves eligible, already-spawned loot from across the current Borderlands 2 map near your character. It does not create items, open containers, or automatically pick items up.
+Press one key and the loot scattered around the map comes to you, in Borderlands 2 and Borderlands: The Pre-Sequel.
 
-## Install or update
+## Install
 
-1. Exit the game. Back up `sdk_mods/LootRecovery/` and saved SDK settings such as `LootRecovery.json`.
-2. Extract the matching **Player ZIP** into `Borderlands 2/sdk_mods/`, replacing the old folder and removing duplicate installations.
-3. Confirm `sdk_mods/LootRecovery/__init__.py`, restart the game, and check your settings in the SDK Mods menu.
+You need the [Willow2 Mod Manager](https://bl-sdk.github.io/willow2-mod-db/) for your game.
 
-Restore the backed-up folder and settings to roll back.
+1. Close the game.
+2. Delete the `sdk_mods/LootRecovery` folder if you have an older version. Your settings are stored separately and are kept.
+3. Download the ZIP from the [Releases page](https://github.com/PeytonBlakeslee/LootRecovery/releases) and extract it into the game's `sdk_mods` folder, so that `sdk_mods/LootRecovery/__init__.py` exists.
+4. Start the game and open the Mods menu. Enable Loot Recovery if it isn't already.
 
-## Usage and settings
+GitHub's own "Source code" downloads can't be installed.
 
-Press **Gather All Loot** (default **Enter**) to bring eligible items into a semicircle nearby. Wait until you are grounded; airborne commands are deferred. The mod works on the solo player or co-op host, not a joining guest.
+To uninstall, close the game and delete the `sdk_mods/LootRecovery` folder.
 
-- **Recovery:** Reset to Defaults; optional on-screen feedback (Off).
-- **Equipment:** All equipment categories On; minimum rarity Any. **Include Container Gear** and **Exclude My Dropped Gear** default to Off.
-- **Consumables & Currency:** Ammo, money/currencies, and supported consumables On.
+It only moves loot that already exists. It doesn't create items, open chests or pick anything up for you.
 
-**Include Container Gear** controls equipment while it is still attached to its source, not all gear originally spawned by containers. Once detached, gear may be eligible even with the option Off. Ordinary resources use their own category filters regardless of attachment.
+## Use
 
-## Safety and compatibility
+Press **Enter**. Loot lands in front of you, closest first, with container loot behind it.
 
-**Slot machines:** Gathering spawned prizes can disrupt active machines; Save/Quit may help but is not a guaranteed fix. Keep container gear Off and avoid Gather during payouts and mission handoffs.
+- **In the air:** it starts when you land, and gives up after 15 seconds.
+- **In a vehicle:** get out first.
+- **In a menu, chat or the console:** the key does nothing.
+- **In co-op:** only the host can gather.
 
-**Placement:** Ground and obstacle clearance are not fully verified. Avoid cliffs, voids, and tight spaces when gathering valuable loot.
+## Settings
 
-Windows BL2 solo/host is the primary Player target. TPS is experimental and untested in-game; co-op replication and Proton/Wine are unverified. Native Linux BL2 is unsupported.
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Gather All Loot | Enter | The key. |
+| Minimum Gear Rarity | Any | Leaves gear below this rarity where it is. E-Tech counts as the rarity the game gives it, below legendary. |
+| Weapons, Shields, Grenade Mods, Class Mods, Relics / Oz Kits | On | Which gear to gather. |
+| Customizations | On | Skins and heads. Ignores the rarity setting. |
+| Teleport Container Gear | Off | Also takes gear and customizations still sitting in opened containers. |
+| Teleport My Dropped Gear | On | Turn off to leave gear you threw away. |
+| Ammo, money and currencies, health and consumables | On | Also taken out of opened containers. |
+| Show Messages | On | Shows the result on screen. |
+| Reset to Defaults | | Resets everything, including the key. |
 
-For troubleshooting and full limitations, see the [Loot Recovery user guide](https://github.com/PeytonBlakeslee/LootRecovery/blob/main/docs/USER_GUIDE.md).
+Mission items, ECHO logs, items with a price, and anything held by an NPC, slot machine, vending machine or the Grinder are always left alone.
+
+## Good to know
+
+- Loot is kept out of walls and off ledges where the game can tell. If no spot nearby is safe, it is piled up where you stand. Moving platforms and unusual terrain may still fool it, so avoid gathering valuable loot on tiny ledges.
+- Gear that has already fallen out of a container counts as normal loot.
+
+## If something goes wrong
+
+- **"No matching loot found":** check the filters and the minimum rarity.
+- **Nothing happens at all:** check that the mod is enabled, the key is set and no menu is open.
+- **Anything else:** [Report it](https://github.com/PeytonBlakeslee/LootRecovery/issues) with the game, what you did, whether you were alone or in co-op, and the matching lines from `Binaries/Win32/Plugins/unrealsdk.log`. Remove personal names and paths first.
+
+## Compatibility
+
+Borderlands 2 and Borderlands: The Pre-Sequel on Windows, in single player. In co-op only the host can gather, and everyone's loot moves. Co-op is untested. Proton and Wine are untested.

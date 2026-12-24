@@ -1,56 +1,48 @@
 ![Loot Recovery](assets/banner.svg)
 
-<p align="center">
-  <a href="#features">Features</a> ·
-  <a href="#installation">Installation</a> ·
-  <a href="#usage">Usage</a> ·
-  <a href="#compatibility">Compatibility</a> ·
-  <a href="#documentation">Documentation</a>
-</p>
-
----
+Press one key and the loot scattered around the map comes to you, in Borderlands 2 and Borderlands: The Pre-Sequel.
 
 ## Features
 
-- Brings eligible, already-spawned loot from across the current map near your character, without creating or duplicating items.
-- Filters equipment and resources by category, with optional gear rarity and opened-container gear settings.
-- Gathers on demand with a rebindable shortcut (default **Enter**), waiting until you land if needed.
-- Works in solo play or for the co-op host; items must still be picked up normally.
+- One key (default **Enter**) brings the loot on the map to you.
+- Filter by item type and rarity, and choose whether to include opened chests and gear you dropped.
+- Puts loot on solid ground in sight of you where the game can tell, not in walls or over ledges.
+- Leaves slot machines, vending machines, the Grinder, NPCs, mission items and ECHO logs alone.
+
+It only moves loot that already exists. It never creates items or picks them up for you.
 
 ## Installation
 
-1. Install [PythonSDK and Willow2 Mod Manager](https://bl-sdk.github.io/willow2-mod-db/).
-2. Close Borderlands 2 and back up your existing `sdk_mods/LootRecovery/` folder and saved SDK settings.
-3. Download the matching **Player ZIP** from the [Releases page](https://github.com/PeytonBlakeslee/LootRecovery/releases), then extract its `LootRecovery/` folder into `Borderlands 2/sdk_mods/`. Remove duplicate installations.
-4. Confirm `sdk_mods/LootRecovery/__init__.py`, then launch the game and enable **Loot Recovery** in the SDK Mods menu.
+You need the [Willow2 Mod Manager](https://bl-sdk.github.io/willow2-mod-db/) for your game.
 
-**Download:** Use the matching Player ZIP on the [Releases page](https://github.com/PeytonBlakeslee/LootRecovery/releases). If no public download is listed, publication is still pending. GitHub's automatic source ZIP is not an installable Player package.
+1. Close the game.
+2. Delete the `sdk_mods/LootRecovery` folder if you have an older version. Your settings are stored separately and are kept.
+3. Download the ZIP from the [Releases page](https://github.com/PeytonBlakeslee/LootRecovery/releases) and extract it into the game's `sdk_mods` folder, so that `sdk_mods/LootRecovery/__init__.py` exists.
+4. Start the game and open the Mods menu. Enable Loot Recovery if it isn't already.
 
-See the [user guide](docs/USER_GUIDE.md#install-update-or-rollback) for updates, rollback, and troubleshooting.
+GitHub's own "Source code" downloads can't be installed.
 
-## Usage
+## Settings and help
 
-Press **Gather All Loot** (default **Enter**) to move eligible world loot near your character. Configure pickup categories, rarity, and the shortcut in the SDK Mods menu. Gathering does not automatically collect items.
-
-**Safety:** Avoid gathering during slot-machine payouts or scripted rewards, even with **Include Container Gear** Off. Loot placement is not guaranteed to clear obstacles or safe ground, so avoid cliffs, voids, and tight spaces with valuable items. [Safety and limitations](docs/USER_GUIDE.md#safety-and-limitations).
+The [user guide](mod/LootRecovery/README.md) explains every setting and what to do when something goes wrong.
 
 ## Compatibility
 
-**Windows Borderlands 2**, solo or hosting, is the primary Player target. Joining guests cannot initiate Gather; co-op replication is unverified. The Pre-Sequel is experimental, Proton/Wine is unverified, and native Linux BL2 is unsupported by this package. [Compatibility details](docs/USER_GUIDE.md#compatibility).
+Borderlands 2 and Borderlands: The Pre-Sequel on Windows, in single player. In co-op only the host can gather, and everyone's loot moves. Co-op is untested. Proton and Wine are untested.
 
-## Documentation
+## More
 
-[User guide](docs/USER_GUIDE.md) · [Troubleshooting](docs/USER_GUIDE.md#troubleshooting) · [Report an issue](https://github.com/PeytonBlakeslee/LootRecovery/issues) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+[User guide](mod/LootRecovery/README.md) · [Changelog](CHANGELOG.md) · [Report a problem](https://github.com/PeytonBlakeslee/LootRecovery/issues) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
----
+This is an unofficial mod, not affiliated with Gearbox or 2K.
 
 <details>
-<summary>Other Borderlands 2 mods</summary>
+<summary>Other mods for Borderlands 2 and The Pre-Sequel</summary>
 
-- [No Warp Tunnel](https://github.com/PeytonBlakeslee/NoWarpTunnel)
 - [Auto Pickup](https://github.com/PeytonBlakeslee/AutoPickup)
-- [Controller Manager](https://github.com/PeytonBlakeslee/ControllerManager)
 - [Controller Deadzone Control](https://github.com/PeytonBlakeslee/ControllerDeadzone)
+- [Controller Manager](https://github.com/PeytonBlakeslee/ControllerManager)
+- [No Warp Tunnel](https://github.com/PeytonBlakeslee/NoWarpTunnel)
 - [OmniMovement](https://github.com/PeytonBlakeslee/OmniMovement)
 
 </details>
