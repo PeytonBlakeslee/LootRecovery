@@ -7,13 +7,15 @@ Press one key and the loot scattered around the map comes to you, in Borderlands
 You need the [Willow2 Mod Manager](https://bl-sdk.github.io/willow2-mod-db/) for your game.
 
 1. Close the game.
-2. Delete the `sdk_mods/LootRecovery` folder if you have an older version. Your settings are stored separately and are kept.
-3. Download the ZIP from the [Releases page](https://github.com/PeytonBlakeslee/LootRecovery/releases) and extract it into the game's `sdk_mods` folder, so that `sdk_mods/LootRecovery/__init__.py` exists.
+2. If you have an older version, delete the `LootRecovery` folder and `LootRecovery.sdkmod` from `sdk_mods`, whichever you have. Your settings are stored separately and are kept.
+3. Download **one** of these from the [Releases page](https://github.com/PeytonBlakeslee/LootRecovery/releases). Both contain the same mod:
+   - **`LootRecovery.sdkmod`** (recommended): put the file in the game's `sdk_mods` folder. Do not unzip it.
+   - **ZIP**, the folder version: extract it into `sdk_mods`, so that `sdk_mods/LootRecovery/__init__.py` exists.
 4. Start the game and open the Mods menu. Enable Loot Recovery if it isn't already.
 
-GitHub's own "Source code" downloads can't be installed.
+Do not install both: the game would only load the folder. Versions before 2.6.0 only come as a ZIP. GitHub's own "Source code" downloads can't be installed.
 
-To uninstall, close the game and delete the `sdk_mods/LootRecovery` folder.
+To uninstall, close the game and delete `LootRecovery.sdkmod` or the `LootRecovery` folder from `sdk_mods`.
 
 It only moves loot that already exists. It doesn't create items, open chests or pick anything up for you.
 

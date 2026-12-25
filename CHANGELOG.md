@@ -6,6 +6,9 @@ Changes since 1.0.0.
 
 A rewrite for Borderlands 2 and The Pre-Sequel. Your settings and key are kept.
 
+### Install
+- Available as a single `LootRecovery.sdkmod` file, or as a ZIP with the mod's folder. Use only one. **Delete the old `sdk_mods/LootRecovery` folder first**, or the game may keep loading the old version.
+
 ### New
 - The Pre-Sequel is supported.
 - A setting for skins and heads.
