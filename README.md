@@ -11,6 +11,7 @@ Press one key and the loot scattered around the map comes to you, in Borderlands
 - One key (default **Enter**) brings the loot on the map to you.
 - Filter by item type and rarity, and choose whether to include opened chests and gear you dropped.
 - Puts loot on solid ground in sight of you where the game can tell, not in walls or over ledges.
+- In The Pre-Sequel, gathered loot doesn't knock other loot around, so big piles shouldn't fly apart in low gravity.
 - Leaves slot machines, vending machines, the Grinder, NPCs, mission items and ECHO logs alone.
 
 It only moves loot that already exists. It never creates items or picks them up for you.

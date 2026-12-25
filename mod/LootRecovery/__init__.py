@@ -10,7 +10,7 @@ from mods_base import (
 
 from . import gather, options
 
-__version__ = "2.6.0"
+__version__ = "2.6.1"
 __author__ = "Peyton"
 
 # Pressed, not released: the Enter that closes a menu or sends a chat message is let go of after

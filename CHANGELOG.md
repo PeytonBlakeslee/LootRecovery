@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.6.1
+
+In The Pre-Sequel, gathered loot no longer collides with other loot, starts at rest and is spread wider, so big piles shouldn't fly apart in low gravity. If you're standing inside scenery where walls can't be checked, loot now goes to your feet, never through a wall.
+
 ## 2.6.0
 
 Changes since 1.0.0.

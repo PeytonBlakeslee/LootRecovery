@@ -29,7 +29,6 @@ _MACHINE_TOKENS = ("slotmachine", "grinder", "vend")
 
 # Ring layout, in unreal units.
 FIRST_RING = 155.0
-RING_STEP = 62.0
 ITEM_SPACING = 60.0
 MAX_RADIUS = 1000.0
 HALF_ARC = math.radians(80)
@@ -72,19 +71,23 @@ def is_protected_source(class_name: str, definition_path: str) -> bool:
     )
 
 
-def _arc(facing: float) -> Iterator[tuple[float, float]]:
+def _arc(facing: float, spacing: float, offset: float) -> Iterator[tuple[float, float]]:
     """Yields offsets in rings centred on `facing`, middle of each ring first."""
     radius = FIRST_RING
     while radius <= MAX_RADIUS:
-        per_side = int(HALF_ARC * radius / ITEM_SPACING)
+        # Leave a full item width between the front and back arcs.
+        extent = min(HALF_ARC, math.pi / 2 - spacing / (2 * radius))
+        per_side = int(extent * radius / spacing - offset)
         for index in range(2 * per_side + 1):
             column = (index + 1) // 2 * (1 if index % 2 else -1)
-            angle = facing + column * ITEM_SPACING / radius
+            angle = facing + (column + offset) * spacing / radius
             yield math.cos(angle) * radius, math.sin(angle) * radius
-        radius += RING_STEP
+        radius += spacing + 2.0
 
 
-def slots(origin: Point, yaw: int, is_safe: Callable[[Point], bool]) -> Iterator[Point]:
+def slots(
+    origin: Point, yaw: int, is_safe: Callable[[Point], bool], *, tps: bool = False, pile_size: int = 0,
+) -> Iterator[Point]:
     """
     Endlessly yields places to put pickups: in front of the player, then behind, then stacked.
 
@@ -92,16 +95,27 @@ def slots(origin: Point, yaw: int, is_safe: Callable[[Point], bool]) -> Iterator
     """
     x, y, z = origin
     facing = yaw * math.pi / 32768
+    # In low gravity nearby bodies can scatter before reaching the floor.
+    # Leave more space, start at waist height and stagger overflow layers.
+    spacing = ITEM_SPACING
+    if tps:
+        # Open-ground capacities of the two wider layouts. Prefer one layer
+        # over dropping a second wave onto loot that is still settling.
+        if pile_size <= 290:
+            spacing = 92.0
+        elif pile_size <= 516:
+            spacing = 74.0
+    start_z = z if tps else z + HEIGHT
     for layer in count():
         # Never the same offset twice, so items sharing a spot don't start inside each other
         angle = layer * GOLDEN_ANGLE
         pile_x, pile_y = x + math.cos(angle) * PILE_RADIUS, y + math.sin(angle) * PILE_RADIUS
         base_x, base_y = (pile_x, pile_y) if layer > MAX_STACK else (x, y)
-        height = z + HEIGHT + min(layer, MAX_STACK) * STACK_HEIGHT
+        height = start_z + min(layer, MAX_STACK) * STACK_HEIGHT
         found = False
         for direction in (facing, facing + math.pi):
             misses = 0
-            for dx, dy in _arc(direction):
+            for dx, dy in _arc(direction, spacing, 0.5 if tps and layer % 2 else 0.0):
                 point = (base_x + dx, base_y + dy, height)
                 if is_safe(point):
                     found, misses = True, 0

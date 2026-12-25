@@ -25,13 +25,14 @@ from .loot_rules import GEAR, RARITY_MIN, Point, classify, is_protected_source, 
 
 NM_STANDALONE, NM_LISTEN_SERVER = 0, 2
 PHYS_WALKING = 1
+RBCC_WILLOW_PICKUP = 24  # The collision channel all loot is in.
 THROWN_BY_PLAYER = 5  # WillowInventory.ItemLocation
 
 LANDING_TIMEOUT = 15.0
 COOLDOWN = 0.5
 # Work per frame. Waking rigid bodies is what costs, so cap the count as well as the time.
 FRAME_BUDGET = 0.0015
-MAX_MOVES_PER_FRAME = 8
+MAX_MOVES_PER_FRAME = 4 if options.IS_TPS else 8
 MAX_FAILURES = 3
 # Follow the player if they have moved this far since the layout was planned.
 REPLAN_DISTANCE = 250.0
@@ -95,7 +96,7 @@ def floor_probe(pawn: UObject, origin: Point) -> Callable[[Point], bool]:
     Returns a check that a point is in sight of the player and has ground under it.
 
     Traces start at the middle of the body, or at the head if the middle is inside some scenery. If
-    both are, no answer can be trusted, so every point is accepted instead.
+    both are, no point can be trusted, so all are refused and the loot goes to their feet.
 
     Finding no ground below the player is fine: they may be leaning over a ledge, or be on something
     the trace ignores. The points around them still need ground, or the loot goes to their feet.
@@ -113,7 +114,7 @@ def floor_probe(pawn: UObject, origin: Point) -> Callable[[Point], bool]:
             break
     else:
         logging.info("[LootRecovery] can't check for walls and ledges here, inside scenery")
-        return lambda _: True
+        return lambda _: False
 
     if is_clear((x, y, z - FLOOR_DEPTH), start):
         logging.info(f"[LootRecovery] no ground seen below the player, standing on {pawn.Base}")
@@ -123,6 +124,25 @@ def floor_probe(pawn: UObject, origin: Point) -> Callable[[Point], bool]:
         return is_clear(point, start) and not is_clear((px, py, pz - FLOOR_DEPTH), to_vector(point))
 
     return is_safe
+
+
+def calm(pickup: UObject) -> None:
+    """
+    Stops a pickup from being flung away, which in low gravity can carry it out of reach.
+
+    Loot landing on or inside other loot gets pushed apart, harder the more there is of it. Gathered
+    loot passes through other loot instead. It still collides with the world, and starts at rest.
+    """
+    body = pickup.CollisionComponent
+    if body is None:
+        return
+    try:
+        body.SetRBCollidesWithChannel(RBCC_WILLOW_PICKUP, False)
+        zero = to_vector((0.0, 0.0, 0.0))
+        body.SetRBLinearVelocity(zero)
+        body.SetRBAngularVelocity(zero)
+    except (AttributeError, RuntimeError, TypeError, ValueError):
+        pass  # An unusual pickup can still fall normally.
 
 
 class Gather:
@@ -153,9 +173,11 @@ class Gather:
             return True  # Travelled, died or got in a vehicle.
 
         now = time.perf_counter()
+        if self.deadline and now >= self.deadline:
+            return True
         if pawn.Physics != PHYS_WALKING:
             self.deadline = self.deadline or now + LANDING_TIMEOUT
-            return now >= self.deadline
+            return False
         self.deadline = 0.0
 
         if self.queue is None:
@@ -197,7 +219,11 @@ class Gather:
         ) < REPLAN_DISTANCE**2:
             return
         self.origin = here
-        self.slots = slots(here, pawn.Rotation.Yaw, floor_probe(pawn, here))
+        # Once loose loot is done, the queue is the container loot
+        left = len(self.queue) + (0 if self.loose_done else len(self.attached))
+        self.slots = slots(
+            here, pawn.Rotation.Yaw, floor_probe(pawn, here), tps=options.IS_TPS, pile_size=left,
+        )
 
     def category(self, definition: UObject) -> str | None:
         address = definition._get_address()
@@ -275,6 +301,8 @@ class Gather:
             # Starting to fall is also what detaches it from its container.
             pickup.AdjustPickupPhysicsAndCollisionForBeingDropped()
             pickup.InitializePickupForRBPhysics()
+            if options.IS_TPS:
+                calm(pickup)
             pickup.bPickupAtRest = False
             pickup.bForceNetUpdate = True
             pickup.bNetDirty = True

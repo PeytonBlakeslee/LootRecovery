@@ -1,4 +1,4 @@
-# Loot Recovery 2.6.0
+# Loot Recovery 2.6.1
 
 Press one key and the loot scattered around the map comes to you, in Borderlands 2 and Borderlands: The Pre-Sequel.
 
@@ -21,7 +21,7 @@ It only moves loot that already exists. It doesn't create items, open chests or 
 
 ## Use
 
-Press **Enter**. Loot lands in front of you, closest first, with container loot behind it.
+Press **Enter**. Loot lands in front of you, closest first, with container loot behind it. In The Pre-Sequel, gathered loot passes through other loot and is spread wider, so big piles shouldn't fly apart in low gravity.
 
 - **In the air:** it starts when you land, and gives up after 15 seconds.
 - **In a vehicle:** get out first.
